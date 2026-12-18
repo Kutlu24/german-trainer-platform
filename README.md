@@ -45,7 +45,7 @@ apps/b2/          vendored B2 trainer (index.html, script.js, style.css, modul1*
 apps/c1/          vendored C1 trainer (index.html, vokabelliste.html, app.js, aspekt-neu.html, aspekt-neu.js, JSON data, sesler/)
 apps/grammatik/   grammar reference site (index.html, style.css)
 src/germanhub/    hub FastAPI app + static hub page (static/index.html, stage.js, stage-art.js, stage.css, style.css)
-src/essay_tutor/  Essay Tutor, vendored from the my-essay-tutor repo (hub prefers it, falls back to the installed package)
+Essay Tutor: not vendored any more; installed from the my-essay-tutor repo (pinned commit in pyproject.toml)
 ```
 
 The C1 module's audio bank (`sesler/`, 662 opus files) is shared from the B2

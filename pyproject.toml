@@ -21,9 +21,11 @@ dependencies = [
     "mcp>=1.2,<2",
     "instructor[google-genai]>=1.17",
     "language-tool-python>=3.4",
+    # Essay Tutor lives in its own repo and is installed from there, pinned to a commit.
+    "my-essay-tutor @ git+https://github.com/Kutlu24/my-essay-tutor.git@d0a0da8de8d024057b2530789b44f33749c37e71",
 ]
 
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["germanhub*", "essay_tutor*"]
+include = ["germanhub*"]

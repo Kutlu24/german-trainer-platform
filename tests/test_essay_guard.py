@@ -5,8 +5,8 @@ import pytest
 from fastapi.testclient import TestClient
 from PIL import Image
 
-from essay_tutor import grading, guard, ocr
-from essay_tutor.api import app as app_mod
+from my_essay_tutor import grading, guard, ocr
+from my_essay_tutor.api import app as app_mod
 
 
 @pytest.fixture
@@ -81,7 +81,7 @@ def test_requests_refused_by_validation_are_not_charged(c, monkeypatch):
 
 def test_pdf_pages_are_rendered_under_a_pixel_cap():
     import pypdfium2 as pdfium
-    from essay_tutor import pdf_utils
+    from my_essay_tutor import pdf_utils
     assert pdf_utils.page_scale(595, 842, 2.0) == 2.0                      # A4 is untouched
     s = pdf_utils.page_scale(14400, 14400, 2.0)                             # a "200 x 200 inch" page
     assert s < 2.0 and (14400 * s) * (14400 * s) <= pdf_utils.MAX_PAGE_PIXELS * 1.001
@@ -93,7 +93,7 @@ def test_pdf_pages_are_rendered_under_a_pixel_cap():
 
 
 def test_a_direct_caller_cannot_pick_its_own_identity():
-    from essay_tutor import guard as g
+    from my_essay_tutor import guard as g
     assert g.client_of("203.0.113.50", ["1.2.3.4"]) == "203.0.113.50"          # public peer: the header is ignored
     assert g.client_of("203.0.113.50", []) == "203.0.113.50"
     assert g.client_of("10.0.0.2", ["9.9.9.9", "198.51.100.7"]) == "198.51.100.7"   # our proxy: its own (right-most) entry

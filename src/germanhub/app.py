@@ -116,14 +116,9 @@ def _mount_essay_tutor() -> None:
     os.environ.setdefault("APP_KICKER", "A1 → C1 · telc · Goethe · Deutsch")
     os.environ.setdefault("GRAMMAR_SITE_URL", "/grammatik/")  # rule links stay inside the platform
     try:
-        # Vendored copy first (src/essay_tutor, mirrored from my-essay-tutor),
-        # installed package as fallback.
-        try:
-            from essay_tutor.api.app import app as essay_app
-        except ImportError:
-            from my_essay_tutor.api.app import app as essay_app  # type: ignore[import-not-found]
+        from my_essay_tutor.api.app import app as essay_app
     except ImportError:
-        return  # neither vendored nor installed -> hub runs without the essay tool
+        return  # package not installed -> hub runs without the essay tool
 
     from starlette.applications import ASGIApp
     from starlette.requests import Request
