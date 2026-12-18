@@ -1,0 +1,3 @@
+[submodule "apps/grammatik"]
+	path = apps/grammatik
+	url = https://github.com/Kutlu24/deutsch-grammatik-meister.git

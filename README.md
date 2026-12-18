@@ -43,7 +43,7 @@ Single web service defined in `render.yaml`:
 ```
 apps/b2/          vendored B2 trainer (index.html, script.js, style.css, modul1*.json, sicher.csv, sesler/)
 apps/c1/          vendored C1 trainer (index.html, vokabelliste.html, app.js, aspekt-neu.html, aspekt-neu.js, JSON data, sesler/)
-apps/grammatik/   grammar reference site (index.html, style.css)
+apps/grammatik/   git submodule of deutsch-grammatik-meister (edit there, then: git submodule update --remote apps/grammatik)
 src/germanhub/    hub FastAPI app + static hub page (static/index.html, stage.js, stage-art.js, stage.css, style.css)
 Essay Tutor: not vendored any more; installed from the my-essay-tutor repo (pinned commit in pyproject.toml)
 ```
