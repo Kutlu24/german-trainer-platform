@@ -1,7 +1,7 @@
 """GEO/SEO helpers: robots.txt, sitemap.xml, llms.txt and per-page head tags.
 
 Most AI crawlers do not run JavaScript, so title, description, canonical and JSON-LD are
-injected into the served HTML (the vendored module sources stay untouched).
+injected into the served HTML (the module sources stay untouched).
 Set SITE_URL on Render to pin the public origin; otherwise it is derived from the request.
 """
 from __future__ import annotations
@@ -92,6 +92,12 @@ def head_tags(site: str, path: str, existing: str) -> str:
     return "\n".join(tags)
 
 
+# The B2 and C1 trainers are submodules of repos that are also published on their own (GitHub Pages),
+# so their pages name that address as canonical. Inside the platform these tags are replaced by ours.
+_OWN_SEO = re.compile(r'<meta name="description"[^>]*>\s*|<link rel="canonical"[^>]*>\s*|<meta property="og:[^>]*>\s*'
+                      r'|<script type="application/ld\+json">.*?</script>\s*', re.S)
+
+
 def install(app: FastAPI, disallow: tuple[str, ...] = ("/docs", "/openapi.json")) -> None:
     allow = ("OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Claude-SearchBot", "Claude-User")
     block = ("GPTBot", "ClaudeBot", "Google-Extended", "CCBot")
@@ -106,7 +112,10 @@ def install(app: FastAPI, disallow: tuple[str, ...] = ("/docs", "/openapi.json")
         body = b"".join([chunk async for chunk in response.body_iterator]).decode("utf-8")
         head_end = body.find("</head>")
         if head_end != -1:
-            body = body[:head_end] + head_tags(site_url(request), path, body[:head_end]) + "\n" + body[head_end:]
+            head = body[:head_end]
+            if path.startswith(("/b2/", "/c1/")):
+                head = _OWN_SEO.sub("", head)
+            body = head + head_tags(site_url(request), path, head) + "\n" + body[head_end:]
         headers = {k: v for k, v in response.headers.items() if k.lower() not in ("content-length", "content-encoding")}
         return Response(content=body, status_code=200, headers=headers, media_type="text/html")
 

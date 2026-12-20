@@ -1,3 +1,9 @@
 [submodule "apps/grammatik"]
 	path = apps/grammatik
 	url = https://github.com/Kutlu24/deutsch-grammatik-meister.git
+[submodule "apps/b2"]
+	path = apps/b2
+	url = https://github.com/Kutlu24/HEY-Bist-Du-Sicher-B2.git
+[submodule "apps/c1"]
+	path = apps/c1
+	url = https://github.com/Kutlu24/Aspekte-Neu-C1-Wortschatz.git
